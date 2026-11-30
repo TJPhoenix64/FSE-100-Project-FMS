@@ -151,7 +151,7 @@ function compare(){
       
       x = x + 15;
     }else{
-      x = x + textWidth(targetPhrase[i])+2;
+      x = x + textWidth(targetPhrase[i])+5;
     }
   }
 }
@@ -203,7 +203,7 @@ function displayTarget(){
     if(targetPhrase[k] === " "){ 
       x = x + 15; 
     }else{ 
-      x = x + textWidth(targetPhrase[k])+2; 
+      x = x + textWidth(targetPhrase[k])+5; 
     }
   }
 }
