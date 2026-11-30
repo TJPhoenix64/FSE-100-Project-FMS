@@ -1,7 +1,46 @@
-html, body {
+:root {
+  --bg: #c9d8ee;
+  --text: #14233f;
+  --accent: #2b4c8c;
+  --accent-hover: #3c66b8;
+}
+
+html,
+body {
   margin: 0;
   padding: 0;
 }
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#game {
+  position: relative;
+}
+
 canvas {
   display: block;
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+button {
+  padding: 0.2rem 0.4rem;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--accent-hover);
 }
