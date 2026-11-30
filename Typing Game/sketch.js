@@ -27,7 +27,7 @@ function setup() {
 
   nextPhrase(); 
   let button = createButton('NEXT'); 
-  button.position((width / 2) +150, (height / 2) +35); 
+  button.position((width / 2) +250, (height / 2) +35); 
   button.mousePressed(nextPhrase); 
 
 
@@ -45,7 +45,7 @@ function draw() {
   background(220);
 
   fill("white"); 
-  rect((width / 2)-250 , (height / 2) - 25, 500, 50);
+  rect((width / 2)-330, (height / 2) - 25, 630, 50);
 
   textSize(25); 
   textStyle(BOLD); 
@@ -67,7 +67,7 @@ function draw() {
   if(showDeduct===true){
       fill("red");
   textSize(20);
-  text("-2%", (width / 2) + 280, (height / 2)+10);
+  text("-2%", (width / 2) + 350, (height / 2)+10);
 
     deductTimer= deductTimer -1; 
 
@@ -134,7 +134,7 @@ function nextPhrase(){
 
 function compare(){
   textSize(30);
-  let  x = (width / 2)-220 ;
+  let  x = (width / 2)-320 ;
   
   for(let i = 0; i < typedText.length; i++){
 
@@ -149,9 +149,9 @@ function compare(){
 
     if(targetPhrase[i] === " "){
       
-      x = x + 15;
+      x = x + 18;
     }else{
-      x = x + textWidth(targetPhrase[i])+5;
+      x = x + textWidth(targetPhrase[i])+8;
     }
   }
 }
@@ -192,7 +192,7 @@ function submit(){
 
 
 function displayTarget(){
-  let x = (width / 2) - 220; 
+  let x = (width / 2) - 320; 
 
   for(let k = 0; k < targetPhrase.length; k++){
 
@@ -201,9 +201,9 @@ function displayTarget(){
     text(targetPhrase[k], x, (height / 2) +10); 
 
     if(targetPhrase[k] === " "){ 
-      x = x + 15; 
+      x = x + 18; 
     }else{ 
-      x = x + textWidth(targetPhrase[k])+5; 
+      x = x + textWidth(targetPhrase[k])+8; 
     }
   }
 }
