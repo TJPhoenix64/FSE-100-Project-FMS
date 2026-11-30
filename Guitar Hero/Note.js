@@ -17,6 +17,8 @@ class Note {
     circle(this.x, this.y, this.size);
     stroke(0);
     strokeWeight(1);
+    strokeWeight(1);
+    rect(this.x - this.size / 2, this.y - 5, this.size, 10);
   }
 
   getY() {

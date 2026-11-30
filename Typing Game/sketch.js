@@ -27,7 +27,7 @@ function setup() {
 
   nextPhrase(); 
   let button = createButton('NEXT'); 
-  button.position((width / 2) +125, (height / 2) +35); 
+  button.position((width / 2) +150, (height / 2) +35); 
   button.mousePressed(nextPhrase); 
 
 
@@ -39,9 +39,7 @@ function setup() {
 })
 }
                     
-function gotolink() {
-	window.open('');
-}
+
 
 function draw() {
   background(220);
@@ -79,16 +77,23 @@ function draw() {
   }
 
  fill("white"); 
-  rect(5,  60,300, 90,(height /2) ); 
+  rect(5,  60,350, 130,(height /2)); 
 
   fill("black"); 
   textSize(15); 
-  text("Type the phrase with keyboard", 20, 100);
-   text("Press enter when finished one phrase", 20, 120);
+  text("> Type the phrase with keyboard", 32, 90);
+   text("> Press Enter when finished for feedback", 32, 110);
+        text("> Double press Enter to go to next phrase", 32, 130);
+            text("> 2 points deducted for each error", 32, 150);
+         text("> Aim for 3 phrases", 32, 170);
+        
 
   
 }
 
+function gotolink() {
+	window.open('');
+}
 
 function keyPressed(){
   if(key === ENTER){
@@ -123,6 +128,7 @@ function nextPhrase(){
   showAccurate = false;
   showFeedback = false;
   score =100; 
+  feedbackSize = 20; 
 }
 
 
@@ -143,9 +149,9 @@ function compare(){
 
     if(targetPhrase[i] === " "){
       
-      x = x + 10;
+      x = x + 15;
     }else{
-      x = x + textWidth(targetPhrase[i])+2;
+      x = x + textWidth(targetPhrase[i])+5;
     }
   }
 }
@@ -195,9 +201,9 @@ function displayTarget(){
     text(targetPhrase[k], x, (height / 2) +10); 
 
     if(targetPhrase[k] === " "){ 
-      x = x + 10; 
+      x = x + 15; 
     }else{ 
-      x = x + textWidth(targetPhrase[k])+2; 
+      x = x + textWidth(targetPhrase[k])+5; 
     }
   }
 }
