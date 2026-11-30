@@ -9,7 +9,7 @@ let buttonH;
 let buttonExtreme;
 
 function drawLevelSelect() {
-  background(220);
+  background(backPurple);
 
   fill(0);
   textSize(32);
@@ -20,14 +20,14 @@ function drawLevelSelect() {
 }
 
 function loadDifficultyButtons() {
-  buttonE = createButton("Easy");
-  buttonE.position(310, 350);
-  buttonM = createButton("Medium");
-  buttonM.position(360, 350);
-  buttonH = createButton("Hard");
-  buttonH.position(430, 350);
-  buttonExtreme = createButton("Extreme");
-  buttonExtreme.position(480, 350);
+  buttonE = makeButton("Easy");
+  buttonE.position(280, 350);
+  buttonM = makeButton("Medium");
+  buttonM.position(330, 350);
+  buttonH = makeButton("Hard");
+  buttonH.position(405, 350);
+  buttonExtreme = makeButton("Extreme");
+  buttonExtreme.position(458, 350);
 
   buttonE.mousePressed(() => {
     hideDifficultyButtons();
@@ -61,9 +61,9 @@ function loadLSButtons() {
     let col = i % 3;
     let row = Math.floor((i % 6) / 3);
 
-    let button = createButton("Level " + (i + 1));
+    let button = makeButton("Level " + (i + 1));
 
-    button.position(300 + col * 120, 300 + row * 70);
+    button.position(270 + col * 120, 320 + row * 70);
     button.mousePressed(() => {
       targetLevelNum = i + 1;
 

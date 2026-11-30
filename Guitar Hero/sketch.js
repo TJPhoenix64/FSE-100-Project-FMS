@@ -770,6 +770,7 @@ let lightGreen;
 let mix;
 let grey;
 let levelStart;
+let backPurple;
 
 var statusList = [];
 
@@ -795,8 +796,8 @@ function loadButtons() {
 }
 
 function loadPlayButtons() {
-  button1 = createButton("Start Level");
-  levelSelectButton = createButton("Level Select");
+  button1 = makeButton("Start Level");
+  levelSelectButton = makeButton("Level Select");
 
   button1.position(400, 200);
   levelSelectButton.position(520, 200);
@@ -811,11 +812,12 @@ function loadPlayButtons() {
 }
 
 function setup() {
-  createCanvas(800, 600);
+  let cnv = createCanvas(800, 600);
+  cnv.parent("game");
   startTime = millis();
   currentTime = startTime;
   initColors();
-  home = createButton("Homescreen");
+  home = makeButton("Homescreen");
   home.position(width - 120, 20);
 
   home.mousePressed(function () {
@@ -823,7 +825,14 @@ function setup() {
   });
 }
 
+function makeButton(label) {
+  let b = createButton(label);
+  b.parent("game");
+  return b;
+}
+
 function initColors() {
+  backPurple = color("#c9d8ee");
   redd = color(255, 0, 0);
   greenn = color(0, 255, 0);
   grey = color(112, 99, 98);
@@ -835,7 +844,7 @@ function initColors() {
 function drawPlaying() {
   delta = millis() - currentTime;
   currentTime = millis();
-  background(220);
+  background(backPurple);
 
   for (let i = 0; i < numLanes; i++) {
     let time = millis();
